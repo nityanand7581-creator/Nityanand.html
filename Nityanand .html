@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nityanand Premium Interactive Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0b0b12;color:#fff}
+header{position:sticky;top:0;background:rgba(10,10,15,.95);padding:15px 5%;z-index:100}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:bold;color:#9b6dff}
+.hero{min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle,#1c1430,#0b0b12)}
+.hero h1{font-size:4rem}
+.hero p{max-width:700px;margin:20px auto;color:#ccc}
+.btn{display:inline-block;padding:14px 30px;background:#9b6dff;color:white;text-decoration:none;border-radius:12px}
+section{padding:70px 5%}
+.title{text-align:center;font-size:2.5rem;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.card{background:#171722;border:1px solid #2f2f45;border-radius:20px;padding:25px;transition:.3s;cursor:pointer}
+.card:hover{transform:translateY(-8px)}
+.price{font-size:2rem;color:#9b6dff}
+#viewer{text-align:center;padding:30px}
+.house{margin:auto;width:220px}
+.roof{width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:90px solid #c44}
+.bodyhouse{height:150px;background:#e8d7b5;position:relative}
+.door{width:40px;height:70px;background:#6b3f22;position:absolute;bottom:0;left:90px}
+.window{width:35px;height:35px;background:#8ed6ff;position:absolute;top:30px}
+.w1{left:25px}.w2{right:25px}
+input,textarea{width:80%;padding:12px;border:none;border-radius:8px;margin:10px}
+button{padding:10px 20px;border:none;border-radius:8px;background:#9b6dff;color:#fff;cursor:pointer}
+footer{text-align:center;padding:30px;background:#111}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 18px;border-radius:50%;text-decoration:none}
+
+/* Mobile Responsive */
+@media (max-width:768px){
+nav{flex-direction:column;gap:10px;text-align:center}
+.logo{font-size:24px}
+.hero{min-height:70vh;padding:30px 15px}
+.hero h1{font-size:2.2rem}
+.hero p{font-size:14px}
+.title{font-size:1.8rem}
+section{padding:50px 4%}
+.grid{grid-template-columns:1fr}
+.card{padding:18px}
+input,textarea{width:95%}
+.house{width:180px}
+.roof{border-left:90px solid transparent;border-right:90px solid transparent;border-bottom:70px solid #c44}
+.bodyhouse{height:120px}
+.door{left:70px}
+.whatsapp{bottom:15px;right:15px;padding:12px 15px}
+button{margin:5px}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">NITYANAND</div>
+<div>Home • Services • Projects • Pricing • Contact</div>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>Nityanand</h1>
+<p>Professional Web Designer & Developer from Etawah. Modern websites, real estate pages, trading dashboards and business solutions.</p>
+<a class="btn" href="https://wa.me/917457068490">Start Your Project</a>
+</div>
+</section>
+
+<section>
+<h2 class="title">Services</h2>
+<div class="grid">
+<div class="card"><h3>Business Websites</h3></div>
+<div class="card"><h3>Real Estate Pages</h3></div>
+<div class="card"><h3>Trading Dashboards</h3></div>
+<div class="card"><h3>E-Commerce Stores</h3></div>
+</div>
+</section>
+
+<section>
+<h2 class="title">Interactive Projects</h2>
+<div class="grid">
+<div class="card" onclick="showHouse()"><h3>🏠 Real Estate</h3><p>House Design</p></div>
+<div class="card" onclick="showTrading()"><h3>📈 Trading Game</h3><p>Simulator</p></div>
+<div class="card" onclick="showBusiness()"><h3>💼 Business Planner</h3><p>Type Your Plan</p></div>
+</div>
+<div id="viewer"><h2>Select a Project</h2></div>
+</section>
+
+<section>
+<h2 class="title">Pricing</h2>
+<div class="grid">
+<div class="card"><div class="price">₹4,999</div><p>Starter Website</p></div>
+<div class="card"><div class="price">₹9,999</div><p>Business Website</p></div>
+<div class="card"><div class="price">₹14,999</div><p>Premium Website</p></div>
+</div>
+</section>
+
+<footer>© 2026 Nityanand • Web Designer & Developer</footer>
+<a class="whatsapp" href="https://wa.me/917457068490">WA</a>
+
+
+<script>
+let balance=10000;
+let holdings=0;
+let currentPrice=100;
+
+function showHouse(){
+document.getElementById('viewer').innerHTML=`
+<h2>CSS House Design</h2>
+<div class="house">
+<div class="roof"></div>
+<div class="bodyhouse">
+<div class="window w1"></div>
+<div class="window w2"></div>
+<div class="door"></div>
+</div></div>`;
+}
+
+function showTrading(){
+document.getElementById('viewer').innerHTML=`
+<h2>📈 Advanced Trading Simulator</h2>
+<p><b>Balance:</b> ₹<span id="balance">${balance}</span></p>
+
+<select id="asset">
+<option>Bitcoin</option>
+<option>Gold</option>
+<option>Stock</option>
+</select>
+
+<h3>Current Price: ₹<span id="price">${currentPrice}</span></h3>
+
+<button onclick="buyAsset()">BUY</button>
+<button onclick="sellAsset()">SELL</button>
+
+<p>Holdings: <span id="holdings">${holdings}</span></p>
+<p id="pl">Profit/Loss: ₹0</p>
+
+<div id="chart" style="margin-top:20px"></div>
+`;
+
+document.getElementById("chart").innerHTML=generateChart();
+startMarket();
+}
+
+function generateChart(){
+let bars="";
+for(let i=0;i<24;i++){
+let h=Math.floor(Math.random()*120)+20;
+bars+=`<div style="width:12px;height:${h}px;background:#00ff88;margin:2px;display:inline-block;vertical-align:bottom;border-radius:3px"></div>`;
+}
+return bars;
+}
+
+function startMarket(){
+clearInterval(window.marketTimer);
+window.marketTimer=setInterval(()=>{
+let move=Math.floor(Math.random()*21)-10;
+currentPrice+=move;
+if(currentPrice<20) currentPrice=20;
+
+let p=document.getElementById("price");
+if(p) p.innerHTML=currentPrice;
+
+let c=document.getElementById("chart");
+if(c) c.innerHTML=generateChart();
+
+updateTrading();
+},1500);
+}
+
+function buyAsset(){
+if(balance>=currentPrice){
+balance-=currentPrice;
+holdings++;
+updateTrading();
+}
+}
+
+function sellAsset(){
+if(holdings>0){
+balance+=currentPrice;
+holdings--;
+updateTrading();
+}
+}
+
+function updateTrading(){
+let total=holdings*currentPrice;
+let pnl=(balance+total)-10000;
+
+if(document.getElementById("balance"))
+document.getElementById("balance").innerHTML=balance;
+
+if(document.getElementById("holdings"))
+document.getElementById("holdings").innerHTML=holdings;
+
+if(document.getElementById("pl"))
+document.getElementById("pl").innerHTML=(pnl>=0?"🟢 Profit: ₹":"🔴 Loss: ₹")+Math.abs(pnl);
+}
+
+function showBusiness(){
+document.getElementById('viewer').innerHTML=`
+<h2>Business Planner</h2>
+<input id="plan" placeholder="Type your business plan">
+<br><button onclick="savePlan()">Submit</button>
+<p id="result"></p>`;
+}
+
+function savePlan(){
+let p=document.getElementById('plan').value;
+document.getElementById('result').innerHTML="✅ Plan Saved: "+p;
+}
+</script>
+
+</body>
+</html>
